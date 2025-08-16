@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer & Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Pomodoro Timer<span> & Task Tracker</span></h1>
+            <p>Boost your productivity with the Pomodoro technique</p>
+        </header>
+
+        <main>
+            <div class="timer-container">
+                <div class="timer-display">
+                    <div class="time" id="time">25:00</div>
+                    <div class="progress-ring">
+                        <svg width="220" height="220" viewBox="0 0 220 220">
+                            <circle class="progress-ring__circle" stroke-width="8" fill="transparent" r="100" cx="110" cy="110"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="timer-controls">
+                    <button id="startBtn" class="btn-primary">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button id="pauseBtn" class="btn-secondary" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button id="resetBtn" class="btn-secondary">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <div class="timer-settings">
+                    <div class="setting">
+                        <label for="workDuration">Work Duration (min)</label>
+                        <input type="number" id="workDuration" min="1" max="60" value="25">
+                    </div>
+                    <div class="setting">
+                        <label for="breakDuration">Break Duration (min)</label>
+                        <input type="number" id="breakDuration" min="1" max="30" value="5">
+                    </div>
+                    <div class="setting">
+                        <label for="longBreakDuration">Long Break (min)</label>
+                        <input type="number" id="longBreakDuration" min="1" max="60" value="15">
+                    </div>
+                    <div class="setting">
+                        <label for="pomodorosBeforeLongBreak">Pomodoros Before  Break</label>
+                        <input type="number" id="pomodorosBeforeLongBreak" min="1" max="10" value="4">
+                    </div>
+                </div>
+            </div>
+
+            <div class="tasks-container">
+                <div class="tasks-header">
+                    <h2>Tasks</h2>
+                    <div class="pomodoro-count">
+                        <span id="completedPomodoros">0</span> / <span id="totalPomodoros">0</span> Pomodoros Today
+                    </div>
+                </div>
+                
+                <div class="task-input">
+                    <input type="text" id="taskInput" placeholder="Add a new task...">
+                    <button id="addTaskBtn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+                
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                
+                <ul id="taskList" class="task-list"></ul>
+                
+                <div class="task-stats">
+                    <span id="tasksRemaining">0 tasks left</span>
+                    <button style="padding: 0.75rem 1.5rem;border: 2px solid var(--dark-color);border-radius: 00%;font-weight: 600;cursor: pointer;background: var(--light-color);color: var(--dark-color);transition: background 0.2s;" id="clearCompletedBtn">Clear completed</button>
+                </div>
+            </div>
+        </main>
+
+        <div class="notification" id="notification"></div>
+        
+        <audio id="alarmSound" src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3"></audio>
+        <audio id="tickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-clock-countdown-bleeps-916.mp3"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
