@@ -36,7 +36,7 @@ This app helps you stay productive by following the **Pomodoro technique** while
 ### 1. Clone or Download
 
 ```bash
-git clone https://github.com/yourusername/pomodoro-task-tracker.git
+git clone https://github.com/debapriya2003/pomodoro-task-tracker.git
 cd pomodoro-task-tracker
 ```
 
